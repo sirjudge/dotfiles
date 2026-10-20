@@ -46,25 +46,27 @@ else
 fi
 
 
-# Dotnet stuff
+# Programming Language Environment variable settings 
 export DOTNET_ROOT=/usr/share/dotnet
 export DOTNET_ROOT_X64=/usr/share/dotnet
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export PATH="$PATH:/home/nico/.dotnet/tools"
-# export DOTNET_INSTALL_DIR=/home/nico/.dotnet/
-# Old paths when I used the dotnet script instead of pacman
-# export PATH="$PATH:/home/nico/.dotnet/tools"
-# export PATH="$PATH:/home/nico/.dotnet/"
-
-# Node stuff
+export PATH="$PATH:/home/nico/.cargo/bin"
 export PATH="$HOME/.npm-global/bin:$PATH"
 
 # Vintage Story
-export VINTAGE_STORY="/opt/vintagestory"
-export VINTAGE_STORY_DATA="/home/nico/.config/VintagestoryData"
+export VINTAGE_STORY="/opt/vintagestory/"
+export VINTAGE_STORY_DATA="/home/nico/.config/VintagestoryData/"
+
+alias cleanVsLogs="rm *.log; rm -rf Archive/"
+
+# short hand binary executions 
+alias lg="lazygit"
+alias c="clear"
 
 # Pacman and Aur
 alias upg="sudo pacman -Syu;yay -Syu"
+alias pacSr="pacman -s"
 alias pacIn="sudo pacman -S"
 alias pacUn="sudo pacman -R"
 alias yayIn="yay -S"
@@ -93,8 +95,6 @@ alias tmuxAttach="tmux attach -t"
 alias tmuxList="tmux list-sessions"
 alias tmuxKill="tmux kill-session -t"
 
-# remap clear to cls because I am lazy
-alias c="clear"
 
 # SSH commands
 alias homelab="ssh nico@192.168.1.34"
@@ -106,6 +106,7 @@ alias maxBrightness="sudo brightnessctl --min-val=2 set 100%"
 # ZSH
 alias listAliases="grep 'alias' ~/.zshrc"
 alias zshrc="nvim ~/.zshrc"
+alias zr="source ~/.zshrc"
 alias rz="source ~/.zshrc"
 
 alias lo="wlogout --protocol layer-shell"
@@ -114,9 +115,10 @@ alias ff="fastfetch"
 alias gpuRenderList="ls -l /dev/dri/by-path/*-render"
 alias gpuPciList="lspci -s 00:02.0; lspci -s 01:00.0"
 
+alias qobine="/home/nico/tools/qobine/target/debug/qobine-tui"
+
 eval "$(zoxide init zsh)"
 export PATH="$HOME/.local/bin:$PATH"
-
 
 # Load Angular CLI autocompletion.
 source <(ng completion script)

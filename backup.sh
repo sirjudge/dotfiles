@@ -12,6 +12,23 @@ while getopts "biwpU" opt; do
     esac
 done
 
+if [ "$clean" = true ]; then
+    rm -rf ./nvim/
+    rm -rf ./niri/
+    rm -rf ./hypr/
+    rm -rf ./harper-ls/
+    rm -rf ./quickshell/
+    rm -rf ./fastfetch/
+    rm -rf ./ghostty/
+    rm -rf ./tmux/
+    cp -r  ./zsh
+    # keeping commented out for now to prevent overwrite of 
+    # scripts I don't have locally
+    # rm -rf ./scripts/
+    # rm -rf ./starship.toml
+    # rm -rf ./.zshrc
+fi
+
 if [ "$backup" = true ]; then
     # folders
     cp -r ~/.config/ghostty ./
@@ -22,6 +39,7 @@ if [ "$backup" = true ]; then
     cp -r ~/.config/scripts ./
     cp -r ~/.config/harper-ls ./
     cp -r ~/.config/fastfetch ./
+    cp -r ~/.config/zsh ./
     
     # individual files
     cp ~/.config/starship.toml ./
