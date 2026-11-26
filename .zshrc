@@ -35,6 +35,9 @@ source $ZSH/oh-my-zsh.sh
 
 # User configuration
 # export MANPATH="/usr/local/man:$MANPATH"
+#
+# SSL Cert Dir
+export SSL_CERT_DIR="$HOME/.aspnet/dev-certs/trust:/etc/ssl/certs"
 
 export LANG=en_US.UTF-8
 
@@ -117,8 +120,13 @@ alias gpuPciList="lspci -s 00:02.0; lspci -s 01:00.0"
 
 alias qobine="/home/nico/tools/qobine/target/debug/qobine-tui"
 
+alias showWifi="nmcli device wifi list"
+
 eval "$(zoxide init zsh)"
 export PATH="$HOME/.local/bin:$PATH"
 
 # Load Angular CLI autocompletion.
 source <(ng completion script)
+
+# Load bacon completion
+source <(COMPLETE=zsh bacon)

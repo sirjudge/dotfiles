@@ -93,10 +93,55 @@ hl.window_rule({
   match = {
     title = "Vintagestory"
   },
-  no_shadow = true,
   immediate = true,
-  no_blue = true,
+  no_blur = true,
   no_decoartions = true,
   no_anim = true,
   no_shadow = true,
+  no_dim = true,
+  opaque = false,
+})
+
+hl.window_rule({
+  name = "DeadSpaceNoRendering",
+  match = {
+    title = "Dead Space™ 3"
+  },
+  immediate = true,
+  no_blur = true,
+  no_decoartions = true,
+  no_anim = true,
+  no_shadow = true,
+  no_dim = true,
+  opaque = false,
+})
+
+
+hl.window_rule({
+  name = "BalatroModManagerNoRendering",
+  match = {
+    title = "Balatro Mod Manager"
+  },
+  immediate = true,
+  no_blur = true,
+  no_decoartions = true,
+  no_anim = true,
+  no_shadow = true,
+  no_dim = true,
+  opaque = false,
+})
+
+
+hl.window_rule({
+  name = "BalatroModManagerNoRendering",
+  match = {
+    title = "Balatro Mod Manager"
+  },
+  immediate = true,
+  no_blur = true,
+  no_decoartions = true,
+  no_anim = true,
+  no_shadow = true,
+  no_dim = true,
+  opaque = false,
 })
