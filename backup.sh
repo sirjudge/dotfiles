@@ -40,6 +40,7 @@ if [ "$backup" = true ]; then
     cp -r ~/.config/harper-ls ./
     cp -r ~/.config/fastfetch ./
     cp -r ~/.config/zsh ./
+    cp -r ~/.config/nvim ./
     
     # individual files
     cp ~/.config/starship.toml ./

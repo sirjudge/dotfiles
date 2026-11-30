@@ -6,8 +6,10 @@ vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 vim.keymap.set("n", "J", "mzJ`z")
 
 -- control up and down to keep cursor in the same place
-vim.keymap.set("n", "<C-d>", "<C-d>zz")
-vim.keymap.set("n", "<C-u>", "<C-u>zz")
+-- TODO: these I think are conflicting with something else and cause 
+-- oddly fractured scrolling
+-- vim.keymap.set("n", "<C-d>", "<C-d>zz")
+-- vim.keymap.set("n", "<C-u>", "<C-u>zz")
 
 -- search terms are in the middle of the screen
 vim.keymap.set("n", "n", "nzzzv")
@@ -27,14 +29,8 @@ vim.keymap.set("n", "Q", "<nop>")
 vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz")
 vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")
 
--- TODO:Need to eventually add a check for if I'm on windows or linux
--- and use tmux vs wezterm accordingly
--- 2/16/2026
--- remap tmux things
-if vim.fn.executable("tmux") == 1 then
-    vim.keymap.set("n", "<C-h>", "<cmd>lua require('tmux').move_left()<CR>")
-    vim.keymap.set("n", "<C-j>", "<cmd>lua require('tmux').move_bottom()<CR>")
-    vim.keymap.set("n", "<C-k>", "<cmd>lua require('tmux').move_top()<CR>")
-    vim.keymap.set("n", "<C-l>", "<cmd>lua require('tmux').move_right()<CR>")
-    vim.keymap.set("n", "<C-\\>", "<cmd>lua require('tmux').toggle_zoom()<CR>")
-end
+vim.keymap.set("n", "<C-h>", "<cmd>lua require('tmux').move_left()<CR>")
+vim.keymap.set("n", "<C-j>", "<cmd>lua require('tmux').move_bottom()<CR>")
+vim.keymap.set("n", "<C-k>", "<cmd>lua require('tmux').move_top()<CR>")
+vim.keymap.set("n", "<C-l>", "<cmd>lua require('tmux').move_right()<CR>")
+vim.keymap.set("n", "<C-\\>", "<cmd>lua require('tmux').toggle_zoom()<CR>")

@@ -35,18 +35,18 @@ return {
 			lsp_format = "fallback",
 		},
 		-- Set up format-on-save
-		format_on_save = function(bufnr)
-			local slow_ft = { cs = true }
-			return {
-				lsp_format = "fallback",
-				timeout_ms = 5000,
-			}
-		end,
+		format_on_save = nil,
+		-- format_on_save = function(bufnr)
+		-- 	return {
+		-- 		timeout_ms = 1000,
+		-- 		lsp_format = "fallback",
+		-- 	}
+		-- end,
 		-- Set the log level. Use `:ConformInfo` to see the location of the log file.
 		log_level = vim.log.levels.ERROR,
 		-- Conform will notify you when a formatter errors
 		notify_on_error = true,
-        notify_no_formatters = true,
+		notify_no_formatters = true,
 		-- Customize formatters
 		formatters = {
 			shfmt = {

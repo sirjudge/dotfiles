@@ -3,7 +3,7 @@ return {
   event = "VeryLazy",
   opts = {
     spec = {
-      { "<leader>j", group = "JetBrains" },
+      -- { "<leader>j", group = "JetBrains" },
       { "<leader>q", group = "Dotnet" },
       { "<leader>p", group = "Picker" },
       { "<leader>l", group = "lsp" },

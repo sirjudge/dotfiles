@@ -9,7 +9,6 @@ vim.opt.laststatus = 3
 -- Default splitting will cause your main splits to jump when opening an edgebar.
 -- To prevent this, set `splitkeep` to either `screen` or `topline`.
 vim.opt.splitkeep = "screen"
-
 vim.opt.guicursor = ""
 vim.opt.nu = true
 
@@ -46,10 +45,8 @@ vim.opt.updatetime = 50
 vim.opt.colorcolumn = "80"
 
 -- set terminal emulator based on OS
-local is_windows = vim.fn.has("win32") == 1 or vim.fn.has("win64") == 1
-local terminal_emulator = is_windows and "powershell" or "zsh"
-vim.g.terminal_emulator = terminal_emulator
-vim.api.nvim_set_var("terminal_emulator", terminal_emulator)
+vim.g.terminal_emulator = "zsh"
+vim.api.nvim_set_var("terminal_emulator", "zsh")
 
 -- enable better color support
 vim.o.termguicolors = true

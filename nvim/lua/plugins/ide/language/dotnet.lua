@@ -44,42 +44,6 @@ return {
 			end,
 		})
 
-        local default_log_handler = vim.lsp.handlers["window/logMessage"]
-        -- don't need to display messages from diagnostic because will be on my screen as lsp errors
-        vim.lsp.handlers["textDocument/diagnostic"] =  function (err, result, ctx, config)
-			if
-				result and result.message
-			then
-				return
-            end
-        end
-		vim.lsp.handlers["window/logMessage"] = function(err, result, ctx, config)
-			-- remove noise from info messages
-			if
-				result
-				and result.type == vim.lsp.protocol.MessageType.Info
-				and result.message
-				and result.message:find("DotnetCliHelper", 1, true)
-				and result.message:find("Using dotnet executable configured on the PATH", 1, true)
-				and result.message:find("Restoring Canonical.cs", 1, true)
-                and result.message:find("Completed (re)load", 1, true)
-                and result.message:find("Microsoft.CodeAnalysis.MSBuild.BuildHostProcessManager", 1, true)
-			then
-				return
-			end
-			-- remove noise from code lens warnings
-			if
-				result
-				and result.type == vim.lsp.protocol.MessageType.Warning
-				and result.message
-				and result.message:find("Canonical.csproj has unresolved dependencies", 1, true)
-			then
-				return
-			end
-
-			return default_log_handler(err, result, ctx, config)
-		end
-
 		-- easy-dotnet injects EasyDotnet.StartupHook.dll (a Release build) into every
 		-- debugged process. With justMyCode=true (the netcoredbg default) the debugger
 		-- warns about every Release assembly it encounters, producing noise. Patching
@@ -211,15 +175,13 @@ return {
 			},
 			server = {
 				---@type nil | "Off" | "Critical" | "Error" | "Warning" | "Information" | "Verbose" | "All"
-				log_level = "Warning",
+				log_level = "Error",
 			},
 			picker = "snacks",
 			background_scanning = true,
-			notifications = false,
+			notifications = nil,
 			diagnostics = {
 				default_severity = "error",
-                --TODO: I had this to false but default config says set to false
-				-- setqflist = true,
 				setqflist = false,
 			},
 			---@param action "test" | "restore" | "build" | "run"
@@ -243,9 +205,6 @@ return {
 					end,
 				}
 				local command = commands[action]()
-				if require("easy-dotnet.extensions").isWindows() == true then
-					command = command .. "\r"
-				end
 				vim.cmd("vsplit")
 				vim.cmd("term " .. command)
 			end,

@@ -21,18 +21,19 @@ vim.opt.rtp:prepend(lazypath)
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
--- Setup lazy.nvim
+-- load lazy in
 require("lazy").setup({
 	spec = {
-		{
-			import = "plugins",
-		},
+		{ import = 'plugins.file' },
+		{ import = 'plugins.uiux' },
+		{ import = 'plugins.ide.language' },
+		{ import = 'plugins.ide.lsp' },
+		{ import = 'plugins.ide' },
 	},
 	-- Configure any other settings here. See the documentation for more details.
 	-- colorscheme that will be used when installing plugins.
-	install = {
-	},
-    rocks = { enabled = false },
+	install = {},
+	rocks = { enabled = false },
 	-- automatically check for plugin updates
 	checker = { enabled = true, notify = false },
 })
