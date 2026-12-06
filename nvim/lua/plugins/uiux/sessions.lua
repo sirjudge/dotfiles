@@ -11,8 +11,6 @@ return {
         local config = require('session_manager.config')
         require('session_manager').setup({
             sessions_dir = Path:new(vim.fn.stdpath('data'), 'sessions'), -- The directory where the session files will be saved.
-            session_filename_to_dir = session_filename_to_dir, -- Function that replaces symbols into separators and colons to transform filename into a session directory.
-            dir_to_session_filename = dir_to_session_filename, -- Function that replaces separators and colons into special symbols to transform session directory into a filename. Should use `vim.uv.cwd()` if the passed `dir` is `nil`.
             autoload_mode = config.AutoloadMode.LastSession, -- GitSession,LastSession,CurrentDir, Disabled
             autosave_last_session = true, -- Automatically save last session on exit and on session switch.
             autosave_ignore_not_normal = true, -- Plugin will not save a session when no buffers are opened, or all of them aren't writable or listed.
@@ -36,17 +34,18 @@ return {
         })
 
         -- Auto save session
-        vim.api.nvim_create_autocmd({ 'BufWritePre' }, {
-            callback = function ()
-                for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-                    -- Don't save while there's any 'nofile' buffer open.
-                    if vim.api.nvim_get_option_value("buftype", { buf = buf }) == 'nofile' then
-                        return
-                    end
-                end
-                local session_manager = require("session_manager")
-                session_manager.save_current_session()
-            end
-        })
+        -- Allegedly this is creating a confliction and is handled automatically
+        -- vim.api.nvim_create_autocmd({ 'BufWritePre' }, {
+        --     callback = function ()
+        --         for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+        --             -- Don't save while there's any 'nofile' buffer open.
+        --             if vim.api.nvim_get_option_value("buftype", { buf = buf }) == 'nofile' then
+        --                 return
+        --             end
+        --         end
+        --         local session_manager = require("session_manager")
+        --         session_manager.save_current_session()
+        --     end
+        -- })
     end
 }

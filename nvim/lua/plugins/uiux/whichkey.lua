@@ -5,8 +5,10 @@ return {
     spec = {
       -- { "<leader>j", group = "JetBrains" },
       { "<leader>q", group = "Dotnet" },
+      { "<leader>d", group = "DAP" },
       { "<leader>p", group = "Picker" },
-      { "<leader>l", group = "lsp" },
+      { "<leader>l", group = "LSP" },
+      { "<leader>g", group = "GoTo" },
     },
   },
   keys = {

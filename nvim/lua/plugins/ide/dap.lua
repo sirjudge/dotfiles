@@ -7,9 +7,9 @@ return {
 			"theHamsta/nvim-dap-virtual-text",
 			"jay-babu/mason-nvim-dap.nvim",
 		},
-		lazy = false,
+        --TODO: Don't think we need bot hkeys and lazy 
+		-- lazy = false,
 		keys = {
-			{ "<leader>d", "", desc = "debug" },
 			{
 				"<leader>dc",
 				function()
@@ -50,7 +50,7 @@ return {
 				function()
 					require("dap").new()
 				end,
-				desc = "DAP Toggle Breakpoint",
+				desc = "DAP new",
 			},
 			{
 				"<leader>dB",
@@ -99,11 +99,10 @@ return {
 			local dap = require("dap")
 			local mason_path = vim.fn.stdpath("data") .. "/mason"
 
-            dap.defaults.fallback.external_terminal = {
-                command = "wt",
-                args = { "-w", "0", "nt", "--" },
-            }
-
+			dap.defaults.fallback.external_terminal = {
+				command = "wt",
+				args = { "-w", "0", "nt", "--" },
+			}
 
 			dap.adapters["pwa-chrome"] = {
 				type = "server",
@@ -126,66 +125,64 @@ return {
 				args = { mason_path .. "/packages/firefox-debug-adapter/dist/adapter.bundle.js" },
 			}
 
-			local chrome_exe = "C:/Program Files/Google/Chrome/Application/chrome.exe"
-			local chrome_profile = vim.fn.expand("$LOCALAPPDATA") .. "\\nvim-dap-chrome-profile"
-			local js_configs = {
-				{
-					type = "pwa-chrome",
-					request = "launch",
-					name = "Launch Chrome",
-					url = "http://localhost:4200",
-					webRoot = "${workspaceFolder}",
-					sourceMaps = true,
-					runtimeExecutable = chrome_exe,
-					userDataDir = chrome_profile,
-					sourceMapPathOverrides = {
-						["webpack:///./~/*"] = "${webRoot}/node_modules/*",
-						["webpack:///./*"] = "${webRoot}/*",
-						["webpack:///*"] = "*",
-						["webpack:///src/*"] = "${webRoot}/src/*",
-					},
-				},
-				{
-					type = "pwa-chrome",
-					request = "attach",
-					name = "Attach to Chrome (must start with --remote-debugging-port=9222)",
-					port = 9222,
-					webRoot = "${workspaceFolder}",
-					sourceMaps = true,
-					sourceMapPathOverrides = {
-						["webpack:///./~/*"] = "${webRoot}/node_modules/*",
-						["webpack:///./*"] = "${webRoot}/*",
-						["webpack:///*"] = "*",
-						["webpack:///src/*"] = "${webRoot}/src/*",
-					},
-				},
-				{
-					name = "Launch Firefox",
-					type = "firefox",
-					request = "launch",
-					reAttach = true,
-					url = "http://localhost:4200",
-					webRoot = "${workspaceFolder}",
-					firefoxExecutable = "C:/Program Files/Mozilla Firefox/firefox.exe",
-					sourceMaps = true,
-					pathMappings = {
-						{
-							url = "webpack:///./",
-							path = "${workspaceFolder}/",
-						},
-						{
-							url = "webpack:///src",
-							path = "${workspaceFolder}/src",
-						},
-					},
-				},
-			}
-
-			dap.configurations.javascript = js_configs
-			dap.configurations.typescript = js_configs
-			--TODO: Don't think I need this
-			-- dap.configurations.javascriptreact = js_configs
-			-- dap.configurations.typescriptreact = js_configs
+            --TODO: DOn't think I need these at the moment
+			-- local chrome_exe = "C:/Program Files/Google/Chrome/Application/chrome.exe"
+			-- local chrome_profile = vim.fn.expand("$LOCALAPPDATA") .. "\\nvim-dap-chrome-profile"
+			-- local js_configs = {
+			-- 	{
+			-- 		type = "pwa-chrome",
+			-- 		request = "launch",
+			-- 		name = "Launch Chrome",
+			-- 		url = "http://localhost:4200",
+			-- 		webRoot = "${workspaceFolder}",
+			-- 		sourceMaps = true,
+			-- 		runtimeExecutable = chrome_exe,
+			-- 		userDataDir = chrome_profile,
+			-- 		sourceMapPathOverrides = {
+			-- 			["webpack:///./~/*"] = "${webRoot}/node_modules/*",
+			-- 			["webpack:///./*"] = "${webRoot}/*",
+			-- 			["webpack:///*"] = "*",
+			-- 			["webpack:///src/*"] = "${webRoot}/src/*",
+			-- 		},
+			-- 	},
+			-- 	{
+			-- 		type = "pwa-chrome",
+			-- 		request = "attach",
+			-- 		name = "Attach to Chrome (must start with --remote-debugging-port=9222)",
+			-- 		port = 9222,
+			-- 		webRoot = "${workspaceFolder}",
+			-- 		sourceMaps = true,
+			-- 		sourceMapPathOverrides = {
+			-- 			["webpack:///./~/*"] = "${webRoot}/node_modules/*",
+			-- 			["webpack:///./*"] = "${webRoot}/*",
+			-- 			["webpack:///*"] = "*",
+			-- 			["webpack:///src/*"] = "${webRoot}/src/*",
+			-- 		},
+			-- 	},
+			-- 	{
+			-- 		name = "Launch Firefox",
+			-- 		type = "firefox",
+			-- 		request = "launch",
+			-- 		reAttach = true,
+			-- 		url = "http://localhost:4200",
+			-- 		webRoot = "${workspaceFolder}",
+			-- 		firefoxExecutable = "C:/Program Files/Mozilla Firefox/firefox.exe",
+			-- 		sourceMaps = true,
+			-- 		pathMappings = {
+			-- 			{
+			-- 				url = "webpack:///./",
+			-- 				path = "${workspaceFolder}/",
+			-- 			},
+			-- 			{
+			-- 				url = "webpack:///src",
+			-- 				path = "${workspaceFolder}/src",
+			-- 			},
+			-- 		},
+			-- 	},
+			-- }
+			--
+			-- dap.configurations.javascript = js_configs
+			-- dap.configurations.typescript = js_configs
 
 			local dapui = require("dapui")
 			dapui.setup({
@@ -239,7 +236,7 @@ return {
 				"DapBreakpointRejected",
 				{ text = "R", texthl = "DiagnosticHint", linehl = "", numhl = "" }
 			)
-			vim.fn.sign_define("DapLogPoint", { ftext = "L", texthl = "DiagnosticInfo", linehl = "", numhl = "" })
+			vim.fn.sign_define("DapLogPoint", { text = "L", texthl = "DiagnosticInfo", linehl = "", numhl = "" })
 
 			vim.fn.sign_define("DapStopped", { text = "", texthl = "DiagnosticInfo", linehl = "Visual", numhl = "" })
 		end,

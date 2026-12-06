@@ -40,38 +40,22 @@ return {
 				function()
 					vim.lsp.buf.rename()
 				end,
-				desc = "lsp format",
-			},
-			{
-				"<leader>llc",
-				function()
-					local lsplogpath = vim.fn.stdpath("state") .. "/lsp.log"
-					print(lsplogpath)
-					if io.close(io.open(lsplogpath, "w+b")) == false then
-						vim.notify("Clearning LSP Log failed.", vim.log.levels.WARN)
-					end
-				end,
-				desc = "delete lsp log",
-			},
-		},
-		opts = {
-			servers = {
-				organize_imports_on_format = true,
-				enable_import_completion = true,
+				desc = "lsp rename",
 			},
 		},
 		config = function()
+			-- Set floating configuration options for blink and lsp pop ups
 			local float_border_opts = {
 				border = "single",
 				winhighlight = "Normal:BlinkCmpMenu,NormalFloat:BlinkCmpMenu,FloatBorder:BlinkCmpMenuBorder",
 			}
-
 			local float_opts = vim.tbl_deep_extend("force", {}, float_border_opts, {
 				max_width = 80,
 				max_height = 30,
 				focusable = true,
 			})
 
+			-- configure our diagnostic options
 			vim.diagnostic.config({
 				float = float_opts,
 				underline = true,
@@ -81,12 +65,16 @@ return {
 					source = "if_many",
 					prefix = "●",
 				},
-				codelens = {
-					enabled = true,
-				},
+				-- TODO: apparently moved to vim.lsp.codelens
+				-- codelens = {
+				-- 	enabled = true,
+				-- },
 				severity_sort = true,
 			})
+			vim.lsp.codelens.enable(true)
 
+			-- when opening a preview context set the appearance of that floating
+			-- context
 			local orig_open_floating_preview = vim.lsp.util.open_floating_preview
 			vim.lsp.util.open_floating_preview = function(contents, syntax, opts, ...)
 				opts = opts or {}
@@ -95,24 +83,28 @@ return {
 				return orig_open_floating_preview(contents, syntax, opts, ...)
 			end
 
-			vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, float_opts)
-			vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, float_opts)
+			--TODO: These were depreciated after 0.12
+			-- vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, float_opts)
+			-- vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, float_opts)
+
+			-- Trigger blink signature when lsp signature is called
 			vim.lsp.buf.signature_help = function()
 				require("blink.cmp.signature.trigger").show()
 			end
 
-            -- wonder if I should split these three by name message and result type and have one big method that runs each of the three.
-            -- kinda overkill tho tbh
+			-- wonder if I should split these three by name message and result type and have one big method that runs each of the three.
+			-- kinda overkill tho tbh
 			local function should_suppress_lsp_message(name, message, result_type)
 				if not message or message == "" then
 					return true
 				end
 
-                --TODO: result_type is a number here, that's why the notification blocking wasn't 
-                --working earlier. I believe info was result_type 3 (seen from the order of log docs in neovim and in 
-                -- this list). This works as intended for now
+				--TODO: result_type is a number here, that's why the notification blocking wasn't
+				--working earlier. I believe info was result_type 3 (seen from the order of log docs in neovim and in
+				-- this list). This works as intended for now
 				if
-					string.find(message, "[solution/open]")
+					--NOTE: passing addtiional 1,true to this makes it so it's not regexing on the [ and ]
+					string.find(message, "[solution/open]", 1, true)
 					or string.find(message, "Policy watcher not available")
 					or string.find(message, "DotnetCliHelper")
 					or string.find(message, "Language server initialized")
@@ -139,7 +131,7 @@ return {
 				if should_suppress_lsp_message(name, message, result and result.type) then
 					return
 				end
-				local level = ({ "ERROR", "WARN", "INFO", "LOG" })[result.type] or "UNKOWN"
+				local level = ({ "ERROR", "WARN", "INFO", "DEBUG" })[result.type] or "UNKNOWN"
 				Snacks.notify(message, {
 					title = client and client.name or "LSP",
 					level = vim.log.levels[level],
@@ -153,7 +145,7 @@ return {
 				if should_suppress_lsp_message(client_name, message, result and result.type) then
 					return
 				end
-				local level = ({ "ERROR", "WARN", "INFO", "LOG" })[result.type] or "UNKOWN"
+				local level = ({ "ERROR", "WARN", "INFO", "DEBUG" })[result.type] or "UNKNOWN"
 				Snacks.notify(message, { title = client_name, level = vim.log.levels[level] })
 			end
 			local capabilities = require("blink.cmp").get_lsp_capabilities()
@@ -166,37 +158,29 @@ return {
 			}
 			vim.lsp.enable("lua_ls")
 
-			-- local project_library_path = "~\\Solutions"
-			-- local global_node_modules = "~\\.npm\\node_modules"
-			--
-			-- TODO: Typescript LSP seems to do what I need out of box and angular lsp
-			-- is a bit over the top for now
-			-- vim.lsp.config["angularls"] = {
-			-- 	cmd = {
-			-- 		"ngserver",
-			-- 		"--stdio",
-			-- 		"--tsProbeLocations",
-			-- 		project_library_path .. "," .. global_node_modules,
-			-- 		"--ngProbeLocations",
-			-- 		project_library_path .. "," .. global_node_modules,
-			-- 	},
-			-- 	capabilities = capabilities,
-			-- 	filetypes = { "typescript", "html", "typescriptreact", "htmlangular" },
-			-- 	root_markers = { "angular.json", "nx.json" },
-			-- }
-			-- vim.lsp.enable("angularls")
-
 			vim.lsp.config["harper_ls"] = {
 				cmd = { "harper-ls", "--stdio" },
 				capabilities = capabilities,
-				filetypes = { "markdown", "text", "gitcommit", "typst", "qml", "tex", "html", "json", "xml","yaml","toml" },
+				filetypes = {
+					"markdown",
+					"text",
+					"gitcommit",
+					"typst",
+					"qml",
+					"tex",
+					"html",
+					"json",
+					"xml",
+					"yaml",
+					"toml",
+				},
 			}
 			vim.lsp.enable("harper_ls")
 
-            vim.lsp.config["qmls"] = {
-                capabilities = capabilities,
-            }
-            vim.lsp.enable("qmls")
+			vim.lsp.config["qmlls"] = {
+				capabilities = capabilities,
+			}
+			vim.lsp.enable("qmlls")
 		end,
 	},
 	{

@@ -17,6 +17,15 @@ return {
             'powershell',
             'sql',
             'json',
+            'regex',
+            'vue',
+            'typst',
+            'tsx',
+            'svelte',
+            'latex',
+            'norg',
+            'css',
+            'scss',
         }
 
     end

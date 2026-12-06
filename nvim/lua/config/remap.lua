@@ -5,12 +5,6 @@ vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 -- append current line to above line and keep cursor at beginning of thel ine
 vim.keymap.set("n", "J", "mzJ`z")
 
--- control up and down to keep cursor in the same place
--- TODO: these I think are conflicting with something else and cause 
--- oddly fractured scrolling
--- vim.keymap.set("n", "<C-d>", "<C-d>zz")
--- vim.keymap.set("n", "<C-u>", "<C-u>zz")
-
 -- search terms are in the middle of the screen
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
@@ -24,10 +18,6 @@ vim.keymap.set("i", "<C-c>", "<Esc>")
 
 -- unbind the holy hell that is capital Q
 vim.keymap.set("n", "Q", "<nop>")
-
--- quick fix naviagtation
-vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz")
-vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")
 
 vim.keymap.set("n", "<C-h>", "<cmd>lua require('tmux').move_left()<CR>")
 vim.keymap.set("n", "<C-j>", "<cmd>lua require('tmux').move_bottom()<CR>")

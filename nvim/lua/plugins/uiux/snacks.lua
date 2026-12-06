@@ -163,7 +163,6 @@ return {
 		{
 			"<leader>lg",
 			function()
-				vim.env.PATH = vim.env.PATH .. ";C:\\Users\\NicoJudge\\tools\\lazygit"
 				Snacks.lazygit()
 			end,
 			desc = "Lazygit Open",
@@ -172,7 +171,7 @@ return {
 		{
 			"<leader>z",
 			function()
-				Snacks.Zen()
+				Snacks.zen()
 			end,
 			desc = "Zen Toggle",
 		},
@@ -355,31 +354,6 @@ return {
                 ▐▌  ▐▌█            ▝▚▞▘ █                         
                 ]],
 			},
-			-- item field formatters
-			formats = {
-				icon = function(item)
-					if item.file and item.icon == "file" or item.icon == "directory" then
-						return M.icon(item.file, item.icon)
-					end
-					return { item.icon, width = 2, hl = "icon" }
-				end,
-				footer = { "%s", align = "center" },
-				header = { "%s", align = "center" },
-				file = function(item, ctx)
-					local fname = vim.fn.fnamemodify(item.file, ":~")
-					fname = ctx.width and #fname > ctx.width and vim.fn.pathshorten(fname) or fname
-					if #fname > ctx.width then
-						local dir = vim.fn.fnamemodify(fname, ":h")
-						local file = vim.fn.fnamemodify(fname, ":t")
-						if dir and file then
-							file = file:sub(-(ctx.width - #dir - 2))
-							fname = dir .. "/…" .. file
-						end
-					end
-					local dir, file = fname:match("^(.*)/(.+)$")
-					return dir and { { dir .. "/", hl = "dir" }, { file, hl = "file" } } or { { fname, hl = "file" } }
-				end,
-			},
 			sections = {
 				{ section = "header" },
 				{ section = "keys", gap = 1, padding = 1 },
@@ -430,14 +404,13 @@ return {
 				"markdown",
 			},
 		},
-		scroll = { enabled = true },
+		scroll = { enabled = false },
 		indent = {
 			priority = 1,
 			enabled = true, -- enable indent guides
 			char = "│",
 			only_scope = false, -- only show indent guides of the scope
 			only_current = false, -- only show indent guides in the current window
-			hl = "SnacksIndent", ---@type string|string[] hl groups for indent guides
 			-- can be a list of hl groups to cycle through
 			hl = {
 				"SnacksIndent1",

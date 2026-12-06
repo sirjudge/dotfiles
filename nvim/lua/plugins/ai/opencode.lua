@@ -17,13 +17,5 @@ return {
 		vim.keymap.set({ "n", "x" }, "<C-x>", function()
 			require("opencode").select()
 		end, { desc = "Select OpenCode…" })
-
-		vim.keymap.set({ "n", "x" }, "go", function()
-			return require("opencode").operator("@this")
-		end, { desc = "Send range to OpenCode", expr = true })
-
-		vim.keymap.set({ "n" }, "goo", function()
-			return require("opencode").operator("@this") .. "_"
-		end, { desc = "Send line to OpenCode", expr = true })
 	end,
 }

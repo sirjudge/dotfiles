@@ -19,10 +19,9 @@ return {
 		-- Define your formatters
 		formatters_by_ft = {
 			lua = { "stylua" },
-			javascript = { "prettier", "eslint", stop_after_first = false },
+			javascript = { "prettier", "eslint_d", stop_after_first = false },
 			bash = { "beautysh" },
 			rust = { "rustfmt", lsp_format = "fallback" },
-			csharp = { "csharpier" },
 			cs = { "csharpier" },
 			-- Use the "*" filetype to run formatters on all filetypes.
 			["*"] = { "codespell" },
@@ -35,7 +34,7 @@ return {
 			lsp_format = "fallback",
 		},
 		-- Set up format-on-save
-		format_on_save = nil,
+		-- format_on_save = nil,
 		-- format_on_save = function(bufnr)
 		-- 	return {
 		-- 		timeout_ms = 1000,
@@ -48,11 +47,12 @@ return {
 		notify_on_error = true,
 		notify_no_formatters = true,
 		-- Customize formatters
-		formatters = {
-			shfmt = {
-				prepend_args = { "-i", "2" },
-			},
-		},
+        -- I don't have shfmt enabled in the above formatters so this is failing
+		-- formatters = {
+		-- 	shfmt = {
+		-- 		prepend_args = { "-i", "2" },
+		-- 	},
+		-- },
 	},
 	init = function()
 		-- If you want the formatexpr, here is the place to set it

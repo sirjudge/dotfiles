@@ -1,6 +1,6 @@
 return {
 	{
-		"echasnovski/mini.comment",
+		"nvim-mini/mini.comment",
 		event = "VeryLazy",
 		version = "*",
 		opts = {
@@ -20,16 +20,18 @@ return {
 		},
 	},
 	{
-		"echasnovski/mini.icons",
+		"nvim-mini/mini.icons",
 		version = false,
+		config = function()
+			require("mini.icons").setup()
+		end,
 	},
 	{
-		"echasnovski/mini.pairs",
+		"nvim-mini/mini.pairs",
 		event = "VeryLazy",
 		version = false,
-	},
-	{
-		"echasnovski/mini.starter",
-		version = false,
+		config = function()
+			require("mini.pairs").setup()
+		end,
 	},
 }

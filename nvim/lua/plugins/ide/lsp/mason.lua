@@ -18,10 +18,15 @@ return {
 				"bash-language-server",
 				"typescript-language-server",
 				"html-lsp",
-				"netcoredbg",
 				"firefox-debug-adapter",
 				"codelldb",
 				"harper-ls",
+				"beautysh",
+				"codespell",
+				"prettier",
+				"eslint_d",
+                -- can't find this one
+				--"rustfmt",
 			},
 		},
 		config = function(_, opts)
@@ -45,6 +50,8 @@ return {
 					end
 				end
 			end)
+
+			require("mason-nvim-dap").setup()
 		end,
 	},
 }

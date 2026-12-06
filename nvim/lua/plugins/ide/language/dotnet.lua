@@ -8,7 +8,6 @@ return {
 		"folke/snacks.nvim",
 	},
 	keys = {
-		{ "<leader>q", nil, desc = "load dotnet" },
 		{ "<leader>qr", "<cmd>lua require('easy-dotnet').run()<CR>", desc = "run" },
 		{ "<leader>qd", "<cmd>lua require('easy-dotnet').debug_profile_default()<CR>", desc = "debug (profile)" },
 		{ "<leader>qt", "<cmd>lua require('easy-dotnet').test()<CR>", desc = "test" },
@@ -17,11 +16,10 @@ return {
 		{ "<leader>qs", "<cmd>lua require('easy-dotnet').secrets()<CR>", desc = "secrets" },
 		{ "<leader>qe", "<cmd>lua require('easy-dotnet').expand()<CR>", desc = "expand" },
 		{ "<leader>qE", "<cmd>lua require('easy-dotnet').new()<CR>", desc = "expand node" },
-		{ "<leader>qE", "<cmd>lua require('easy-dotnet').collapse_all()<CR>", desc = "collapse all" },
+		{ "<leader>qC", "<cmd>lua require('easy-dotnet').collapse_all()<CR>", desc = "collapse all" },
 		{ "<leader>qf", "<cmd>lua require('easy-dotnet').filter_failed_tests()<CR>", desc = "filter failed tests" },
 		{ "<leader>qpa", "<cmd>lua require('easy-dotnet').add_package()<CR>", desc = "add package" },
-		{ "<leader>qpr", "<cmd>lua require('easy-dotnet').add_package()<CR>", desc = "remove package" },
-		{ "<leader>qpa", "<cmd>lua require('easy-dotnet').add_package()<CR>", desc = "add package" },
+		{ "<leader>qpr", "<cmd>lua require('easy-dotnet').remove_package()<CR>", desc = "remove package" },
 		{
 			"<leader>qc",
 			function()
@@ -72,20 +70,20 @@ return {
 				preload_roslyn = false, -- Only start roslyn when a .cs buffer is opened
 				roslynator_enabled = true, -- Automatically enable roslynator analyzer
 				easy_dotnet_analyzer_enabled = true, -- Enable roslyn analyzer from easy-dotnet-server
-                enhanced_rename = false, -- auto rename file when renaming class
-                create_type_from_usage = false, -- code action for creating class from unresolved symbol in a separate file
-                restart_roslyn_on_branch_change = false, -- Restart Roslyn when Git HEAD changes
-                auto_refresh_codelens = true,
-                suggest_updates = true, -- Periodically suggest roslyn-language-server updates
-                analyzer_assemblies = {}, -- Any additional roslyn analyzers you might use like SonarAnalyzer.CSharp
-                razor = {
-                    enabled = true,
-                    html = {
-                        enabled = true,
-                        cmd = nil, -- Auto-detect project node_modules/.bin/vscode-html-language-server, then PATH
-                        request_timeout = 5000,
-                    },
-                },
+				enhanced_rename = false, -- auto rename file when renaming class
+				create_type_from_usage = false, -- code action for creating class from unresolved symbol in a separate file
+				restart_roslyn_on_branch_change = false, -- Restart Roslyn when Git HEAD changes
+				auto_refresh_codelens = true,
+				suggest_updates = true, -- Periodically suggest roslyn-language-server updates
+				analyzer_assemblies = {}, -- Any additional roslyn analyzers you might use like SonarAnalyzer.CSharp
+				razor = {
+					enabled = true,
+					html = {
+						enabled = true,
+						cmd = nil, -- Auto-detect project node_modules/.bin/vscode-html-language-server, then PATH
+						request_timeout = 5000,
+					},
+				},
 				config = {
 					["csharp|inlay_hints"] = {
 						csharp_enable_inlay_hints_for_implicit_object_creation = true,
@@ -99,15 +97,15 @@ return {
 					},
 				},
 			},
-            projx_lsp = {
-                enabled = true
-            },
+			projx_lsp = {
+				enabled = true,
+			},
 			-- https://github.com/GustavEikaas/easy-dotnet.nvim/blob/main/docs/debugging.md
 			debugger = {
 				-- Path to custom coreclr DAP adapter
 				-- easy-dotnet-server falls back to its own netcoredbg binary if bin_path is nil
 				bin_path = nil,
-                console = "integratedTerminal",
+				console = "integratedTerminal",
 				apply_value_converters = true,
 				auto_register_dap = true,
 				mappings = {
@@ -116,7 +114,7 @@ return {
 			},
 			---@type TestRunnerOptions
 			test_runner = {
-                neotest_integration = true,
+				neotest_integration = true,
 				---@type "split" | "vsplit" | "float" | "buf"
 				viewmode = "float",
 				---@type number|nil
@@ -137,24 +135,24 @@ return {
 					dir = "",
 					package = "",
 				},
-                mappings = {
-                    run_test_from_buffer = { lhs = "<leader>r", desc = "run test from buffer" },
-                    run_all_tests_from_buffer = { lhs = "<leader>t", desc = "Run all tests in file" },
-                    get_build_errors = { lhs = "<leader>e", desc = "get build errors" },
-                    peek_stack_trace_from_buffer = { lhs = "<leader>p", desc = "peek stack trace from buffer" },
-                    debug_test_from_buffer = { lhs = "<leader>d", desc = "run test from buffer" },
-                    debug_test = { lhs = "<leader>d", desc = "debug test" },
-                    go_to_file = { lhs = "g", desc = "go to file" },
-                    run_all = { lhs = "<leader>R", desc = "run all tests" },
-                    run = { lhs = "<leader>r", desc = "run test" },
-                    peek_stacktrace = { lhs = "<leader>p", desc = "peek stacktrace of failed test" },
-                    expand = { lhs = "o", desc = "expand" },
-                    expand_node = { lhs = "E", desc = "expand node" },
-                    collapse_all = { lhs = "W", desc = "collapse all" },
-                    close = { lhs = "q", desc = "close testrunner" },
-                    refresh_testrunner = { lhs = "<C-r>", desc = "refresh testrunner" },
-                    cancel = { lhs = "<C-c>", desc = "cancel in-flight operation" },
-                },
+				mappings = {
+					run_test_from_buffer = { lhs = "<leader>r", desc = "run test from buffer" },
+					run_all_tests_from_buffer = { lhs = "<leader>t", desc = "Run all tests in file" },
+					get_build_errors = { lhs = "<leader>E", desc = "get build errors" },
+					peek_stack_trace_from_buffer = { lhs = "<leader>P", desc = "peek stack trace from buffer" },
+					debug_test_from_buffer = { lhs = "<leader>d", desc = "run test from buffer" },
+					debug_test = { lhs = "<leader>d", desc = "debug test" },
+					go_to_file = { lhs = "g", desc = "go to file" },
+					run_all = { lhs = "<leader>R", desc = "run all tests" },
+					run = { lhs = "<leader>r", desc = "run test" },
+					peek_stacktrace = { lhs = "<leader>P", desc = "peek stacktrace of failed test" },
+					expand = { lhs = "o", desc = "expand" },
+					expand_node = { lhs = "E", desc = "expand node" },
+					collapse_all = { lhs = "W", desc = "collapse all" },
+					close = { lhs = "q", desc = "close testrunner" },
+					refresh_testrunner = { lhs = "<C-r>", desc = "refresh testrunner" },
+					cancel = { lhs = "<C-c>", desc = "cancel in-flight operation" },
+				},
 				--- Optional table of extra args e.g "--blame crash"
 				additional_args = {},
 			},
