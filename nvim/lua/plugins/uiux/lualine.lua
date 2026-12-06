@@ -1,6 +1,6 @@
 return {
 	"nvim-lualine/lualine.nvim",
-    event = "VeryLazy",
+	event = "VeryLazy",
 	dependencies = { "nvim-tree/nvim-web-devicons" },
 	config = function()
 		require("lualine").setup({
@@ -36,7 +36,9 @@ return {
 				lualine_c = { "filename" },
 				lualine_x = { "location" },
 				lualine_y = {},
-				lualine_z = {},
+				lualine_z = {
+					require("opencode").statusline,
+				},
 			},
 			tabline = {},
 			winbar = {},

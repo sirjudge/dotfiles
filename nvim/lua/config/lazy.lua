@@ -29,6 +29,7 @@ require("lazy").setup({
 		{ import = 'plugins.ide.language' },
 		{ import = 'plugins.ide.lsp' },
 		{ import = 'plugins.ide' },
+		{ import = 'plugins.ai' },
 	},
 	-- Configure any other settings here. See the documentation for more details.
 	-- colorscheme that will be used when installing plugins.
